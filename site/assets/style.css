@@ -1,0 +1,76 @@
+/* Layout and data-map details specific to Datacenterwatch. */
+main { max-width: 1200px; margin: auto; padding: 0 24px 56px; }
+.ds-header .ds-container { padding: 12px 24px; }
+.ds-header nav { width: 100%; align-items: center; }
+.ds-header .ds-brand { margin-right: auto; font-size: 21px; }
+.ds-brand span { color: var(--ds-accent); }
+.ds-hero { margin: 0 -24px 36px; }
+.ds-hero h1 { max-width: 900px; }
+.ds-lead { max-width: 820px; }
+.ds-stats { margin: 28px 0; }
+section { margin: 56px 0; }
+.key-figure { text-align: center; padding: 64px 24px; border-radius: var(--ds-radius); }
+.controls { display: flex; gap: 14px; flex-wrap: wrap; align-items: end; margin: 20px 0; }
+.controls > * { min-width: 0; max-width: 100%; }
+label { font-size: 14px; font-weight: 600; display: block; }
+input, select, button { font: inherit; padding: 10px 12px; border: 1px solid var(--ds-line-strong); border-radius: var(--ds-radius-sm); background: white; color: var(--ds-ink); min-height: 44px; max-width: 100%; }
+button { cursor: pointer; background: var(--ds-accent); color: white; border-color: var(--ds-accent); border-radius: var(--ds-radius-pill); }
+button:hover { background: var(--ds-accent-strong); }
+button:disabled { opacity: .6; cursor: wait; }
+.check { display: flex; align-items: center; gap: 8px; min-height: 44px; }
+.check input { min-height: auto; }
+.map-layout { padding: 0; display: grid; grid-template-columns: minmax(0,1fr) 290px; border: 1px solid var(--ds-line); border-radius: var(--ds-radius); overflow: hidden; background: white; }
+#map { height: 540px; z-index: 0; }
+.map-aside { padding: 24px; max-height: 540px; overflow: auto; }
+.map-aside ul { list-style: none; padding: 0; font-size: 14px; }
+.map-aside li { padding: 9px 0; border-bottom: 1px solid var(--ds-line); }
+.legend { display: flex; gap: 18px; flex-wrap: wrap; font-size: 12px; margin: 12px 0 24px; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; }
+.operating { background: var(--ds-chart-1); }
+.construction { background: var(--ds-chart-5); }
+.unknown { background: var(--ds-chart-6); }
+.osm { background: var(--ds-chart-7); }
+/* Leaflet uses Canvas by default; app.js reads these same chart tokens.
+   SVG renderers also need explicit fill so series rules cannot hollow dots. */
+.leaflet-interactive.ds-series-1 { stroke: var(--ds-chart-1); fill: var(--ds-chart-1); }
+.leaflet-interactive.ds-series-5 { stroke: var(--ds-chart-5); fill: var(--ds-chart-5); }
+.leaflet-interactive.ds-series-6 { stroke: var(--ds-chart-6); fill: var(--ds-chart-6); }
+.leaflet-interactive.ds-series-7 { stroke: var(--ds-chart-7); fill: var(--ds-chart-7); }
+.table-wrap { overflow: auto; border: 1px solid var(--ds-line); border-radius: var(--ds-radius); background: white; }
+th, td { vertical-align: top; }
+th button { background: transparent; color: var(--ds-ink); border: 0; padding: 0; text-align: left; font-weight: 700; border-radius: 0; }
+th button:hover { background: var(--ds-surface-3); }
+td.name { min-width: 190px; font-weight: 600; }
+td.summary { min-width: 260px; max-width: 450px; }
+td.address { min-width: 190px; }
+.badge { font-size: 12px; white-space: nowrap; padding: 4px 8px; background: var(--ds-surface-3); border-radius: var(--ds-radius-pill); display: inline-block; }
+.badge.in_force { background: var(--ds-accent-soft); color: var(--ds-accent); }
+.badge.rejected { background: #f3e2d7; color: #6d3514; }
+.small, small { font-size: 14px; color: var(--ds-muted); }
+.warning { color: #82450d; }
+.status { padding: 10px 0; color: var(--ds-muted); }
+.near-results ul { padding-left: 20px; }
+.near-results li { margin: 8px 0; }
+.prose { max-width: 900px; margin: auto; overflow-wrap: anywhere; }
+.prose h2 { margin-top: 48px; }
+.ds-footer { padding: 36px 0; }
+.ds-hero, .key-figure { overflow-wrap: anywhere; }
+.leaflet-popup-content { overflow-wrap: anywhere; }
+details { margin-top: 8px; }
+summary { cursor: pointer; }
+#changes-list article { border: 1px solid var(--ds-line); border-radius: var(--ds-radius); padding: 24px; margin: 24px 0; background: var(--ds-surface); }
+.feed-row { overflow-wrap: anywhere; }
+.feed-row li { margin: 12px 0; }
+@media (max-width: 760px) {
+ main { padding: 0 16px 36px; }
+ .ds-hero { margin-left: -16px; margin-right: -16px; }
+ .ds-header .ds-container { padding: 12px 16px; }
+ .ds-header nav { gap: 4px; }
+ .ds-header .ds-brand { width: 100%; }
+ .ds-header nav a { padding: 8px; }
+ .map-layout { grid-template-columns: 1fr; }
+ #map { height: 400px; }
+ .map-aside { max-height: 240px; border-top: 1px solid var(--ds-line); }
+ .controls input[type="search"] { width: 100%; }
+ .ds-stat { padding: 20px; }
+}
